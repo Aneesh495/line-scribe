@@ -1,0 +1,31 @@
+# Private engineering & accounting state
+.agent-local/
+
+# Build & environment outputs
+target/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+dist/
+dist_pkg/
+upload_assets/
+
+# Large data/runs/caches (small curated fixtures and manifest-tracked models are committed selectively)
+data/raw/
+data/cache/
+data/corpus/
+data/external/
+evidence/runs/
+evidence/acceptance/
+evidence/ci-*
+release/
+
+# OS & editor junk
+.DS_Store
+*.swp
+*.tmp
