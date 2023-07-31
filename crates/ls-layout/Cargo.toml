@@ -1,0 +1,11 @@
+[package]
+name = "ls-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+ls-geom = { path = "../ls-geom" }
+ls-types = { path = "../ls-types" }
+serde = { workspace = true }

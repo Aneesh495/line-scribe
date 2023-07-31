@@ -2,6 +2,8 @@
 resolver = "2"
 members = [
   "crates/ls-types",
+  "crates/ls-geom",
+  "crates/ls-layout",
 ]
 
 [workspace.package]
