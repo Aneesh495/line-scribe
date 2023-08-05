@@ -1,0 +1,13 @@
+[package]
+name = "ls-infer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+ls-geom = { path = "../ls-geom" }
+ls-types = { path = "../ls-types" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

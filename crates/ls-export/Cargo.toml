@@ -1,0 +1,14 @@
+[package]
+name = "ls-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+flate2 = { workspace = true }
+image = { workspace = true }
+ls-geom = { path = "../ls-geom" }
+ls-types = { path = "../ls-types" }
+serde = { workspace = true }
+serde_json = { workspace = true }
