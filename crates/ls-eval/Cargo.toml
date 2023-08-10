@@ -1,0 +1,22 @@
+[package]
+name = "ls-eval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+image = { workspace = true }
+ls-decode = { path = "../ls-decode" }
+ls-export = { path = "../ls-export" }
+ls-geom = { path = "../ls-geom" }
+ls-infer = { path = "../ls-infer" }
+ls-layout = { path = "../ls-layout" }
+ls-store = { path = "../ls-store" }
+ls-types = { path = "../ls-types" }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+uuid = { workspace = true }
