@@ -1,0 +1,18 @@
+digraph SystemPipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+  edge [color="#475569", fontname="Helvetica"];
+
+  upload [label="Photographed Page\n(ls-geom::load_gray_file)"];
+  dewarp [label="Illumination + Perspective\n+ Deskew + Curl Dewarp\n(ls-geom::dewarp_page)"];
+  layout [label="XY-Cut Columns, Margins,\nViterbi Seam Lines\n(ls-layout::segment_page_layout)"];
+  infer [label="Conv-BiGRU-CTC or ViT-CTC\nPure-Rust Inference\n(ls-infer::LoadedModel)"];
+  decode [label="CTC Lattice + Calibration\n+ Numeral/Glossary Guard\n(ls-decode::decode_line_transcript)"];
+  store [label="SQLite Worklist + Immutable\nRevision Lineage\n(ls-store::WorkbenchStore)"];
+  export [label="Plain Text, ALTO v4 XML,\nSearchable PDF + Audit\n(ls-export)"];
+  verify [label="Independent Verifier\n+ 5 Negative Controls\n(ls-eval::verify_evidence_bundle)", fillcolor="#ecfdf5", color="#047857"];
+
+  upload -> dewarp -> layout -> infer -> decode -> store -> export;
+  upload -> verify [style=dashed];
+  export -> verify [style=dashed];
+}

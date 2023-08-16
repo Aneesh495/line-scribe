@@ -1,0 +1,19 @@
+digraph SemanticNegativeControls {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#fef2f2", color="#991b1b", fontname="Helvetica"];
+
+  bundle [label="Verified Acceptance Bundle"];
+  nc1 [label="NC-01: Shift PDF Tm x +75px"];
+  nc2 [label="NC-02: Alter Confidence Lineage Hash"];
+  nc3 [label="NC-03: Corrupt Homography Inverse"];
+  nc4 [label="NC-04: Disable Numeral Guard Count"];
+  nc5 [label="NC-05: Drop Hard Pages Below 100"];
+  rehash [label="Recompute SHA256SUMS.txt\n& evidence_manifest.json"];
+  ver [label="Semantic Verifier Rejects 5/5", fillcolor="#ecfdf5", color="#047857"];
+
+  bundle -> nc1 -> rehash -> ver;
+  bundle -> nc2 -> rehash;
+  bundle -> nc3 -> rehash;
+  bundle -> nc4 -> rehash;
+  bundle -> nc5 -> rehash;
+}

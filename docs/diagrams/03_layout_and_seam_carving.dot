@@ -1,0 +1,13 @@
+digraph LayoutSegmentation {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#fffbeb", color="#92400e", fontname="Helvetica"];
+
+  bin [label="Sauvola Binarized + Ruled-Line Suppressed Page"];
+  excl [label="Apply User Exclusion Masks"];
+  vproj [label="Smoothed Vertical Ink Projection\nDetect Gutters >= 14 px"];
+  split [label="Classify Columns vs Narrow Margin Callouts"];
+  seam [label="Per-Region Horizontal Projection +\nViterbi Minimum-Energy Seam Carving"];
+  dag [label="Reading-Order DAG\n(next_in_column, next_column, margin_callout_for)"];
+
+  bin -> excl -> vproj -> split -> seam -> dag;
+}

@@ -1,0 +1,11 @@
+digraph ScriptGates {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  cfg [label="LineScribeConfig::validate()\nconfig_version == 1"];
+  en [label="ScriptCode::LatinEnglish\nStatus: Active (G-SCRIPT-EN-LATIN)", fillcolor="#ecfdf5", color="#047857"];
+  gated [label="Cyrillic / Greek / Arabic /\nDevanagari / CJK\nStatus: GatedPendingCorpus", fillcolor="#fef3c7", color="#b45309"];
+
+  cfg -> en [label="permitted"];
+  cfg -> gated [label="ErrorCode::UnsupportedScript"];
+}

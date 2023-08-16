@@ -1,0 +1,11 @@
+digraph SearchablePdfAlignment {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f0fdfa", color="#0f766e", fontname="Helvetica"];
+
+  doc [label="PageDocument\nWordSpan.original_bbox (top-left px)"];
+  pdf [label="Searchable PDF 1.4\nFlateDecode Image + 3 Tr Invisible Text\npdf_y = H - (y + 0.80 * h)"];
+  parse [label="Independent Stream Parser\nextract_pdf_words -> /MediaBox & Tm"];
+  audit [label="Alignment Audit\nIoU >= 0.70 and Center Err <= 3.5 px"];
+
+  doc -> pdf -> parse -> audit;
+}

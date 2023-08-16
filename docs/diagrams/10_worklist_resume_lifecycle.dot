@@ -1,0 +1,15 @@
+digraph WorklistResume {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#1e293b", fontname="Helvetica"];
+
+  pending [label="Pending"];
+  proc [label="Preprocessed + Segmented"];
+  rec [label="Recognized (SQLite WAL)"];
+  inter [label="Interrupted / Failed", fillcolor="#fef3c7", color="#b45309"];
+  rev [label="Reviewed"];
+  exp [label="Exported (TXT/ALTO/PDF)"];
+
+  pending -> proc -> rec -> rev -> exp;
+  proc -> inter [style=dashed, label="stop_after / crash"];
+  inter -> proc [label="resume skips completed"];
+}
