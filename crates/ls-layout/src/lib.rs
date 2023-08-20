@@ -1,11 +1,19 @@
+pub mod baseline_fit;
+pub mod callout_detector;
 pub mod columns;
+pub mod connected_components;
 pub mod crop;
 pub mod lines;
 pub mod pipeline;
 pub mod reading_order;
+pub mod voronoi_blocks;
 
+pub use baseline_fit::*;
+pub use callout_detector::*;
 pub use columns::*;
+pub use connected_components::*;
 pub use crop::*;
 pub use lines::*;
 pub use pipeline::*;
 pub use reading_order::*;
+pub use voronoi_blocks::*;
