@@ -1,5 +1,4 @@
 use ls_geom::*;
-use ls_types::*;
 
 #[test]
 fn bilateral_bleed_morphology_and_clahe_preserve_ink_and_extract_components() {
