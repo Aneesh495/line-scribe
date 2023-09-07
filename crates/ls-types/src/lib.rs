@@ -1,5 +1,6 @@
 pub mod alphabet;
 pub mod config;
+pub mod contracts;
 pub mod error;
 pub mod geometry;
 pub mod layout;
@@ -9,6 +10,7 @@ pub mod verification;
 
 pub use alphabet::*;
 pub use config::*;
+pub use contracts::*;
 pub use error::*;
 pub use geometry::*;
 pub use layout::*;
