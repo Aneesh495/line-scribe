@@ -1,5 +1,6 @@
 pub mod bilateral_denoise;
 pub mod clahe;
+pub mod color_ink;
 pub mod curl;
 pub mod deskew;
 pub mod image_ops;
@@ -7,9 +8,13 @@ pub mod morphology;
 pub mod perspective;
 pub mod perspective_vanishing;
 pub mod pipeline;
+pub mod shadow_field;
+pub mod stroke_skeleton;
+pub mod vanishing_point;
 
 pub use bilateral_denoise::*;
 pub use clahe::*;
+pub use color_ink::*;
 pub use curl::*;
 pub use deskew::*;
 pub use image_ops::*;
@@ -17,3 +22,6 @@ pub use morphology::*;
 pub use perspective::*;
 pub use perspective_vanishing::*;
 pub use pipeline::*;
+pub use shadow_field::*;
+pub use stroke_skeleton::*;
+pub use vanishing_point::*;
