@@ -3,10 +3,13 @@ import { api } from './api';
 import { BatchManager } from './components/BatchManager';
 import { CalibrationMetricsView } from './components/CalibrationMetricsView';
 import { DewarpDiagnostics } from './components/DewarpDiagnostics';
+import { ErrorTaxonomyPanel } from './components/ErrorTaxonomyPanel';
 import { ExclusionMaskTool } from './components/ExclusionMaskTool';
+import { ExportPreviewModal } from './components/ExportPreviewModal';
 import { LatticeInspector } from './components/LatticeInspector';
 import { PageCanvas } from './components/PageCanvas';
 import { RevisionHistoryDrawer } from './components/RevisionHistoryDrawer';
+import { ScriptGateMatrix } from './components/ScriptGateMatrix';
 import { TranscriptEditor } from './components/TranscriptEditor';
 import { PageDocument, PdfAlignmentAudit, WorklistItem } from './types';
 
@@ -297,6 +300,7 @@ export const App: React.FC = () => {
                 <LatticeInspector line={selectedLine} />
                 <DewarpDiagnostics doc={doc} />
                 <CalibrationMetricsView doc={doc} />
+                <ErrorTaxonomyPanel doc={doc} />
               </section>
 
               <section className="pane-right">
@@ -362,6 +366,8 @@ export const App: React.FC = () => {
                     onRefresh={() => refreshPages().catch((e) => setErrorMsg(String(e)))}
                     onExportActiveLearning={handleExportActiveLearning}
                   />
+                  <ExportPreviewModal doc={doc} />
+                  <ScriptGateMatrix />
                 </div>
               </section>
             </>
