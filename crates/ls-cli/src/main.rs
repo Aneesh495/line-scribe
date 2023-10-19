@@ -156,11 +156,15 @@ enum Commands {
 
 fn load_best_model(models_dir: Option<&PathBuf>) -> Option<LoadedModel> {
     let paths = discover_models(models_dir.map(|p| p.as_path()));
-    paths
+    ["conv_bi_gru_ctc_seed303", "conv_bi_gru_ctc_seed202", "conv_bi_gru_ctc_seed101"]
         .iter()
-        .find(|p| p.to_string_lossy().contains("conv_bi_gru_ctc_seed101"))
-        .or_else(|| paths.first())
-        .and_then(|p| LoadedModel::load(p).ok())
+        .find_map(|pat| {
+            paths
+                .iter()
+                .find(|p| p.to_string_lossy().contains(pat))
+                .and_then(|p| LoadedModel::load(p).ok())
+        })
+        .or_else(|| paths.first().and_then(|p| LoadedModel::load(p).ok()))
 }
 
 fn run() -> Result<(), LineScribeError> {

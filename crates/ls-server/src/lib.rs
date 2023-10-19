@@ -447,11 +447,15 @@ pub async fn run_server(
 ) -> ls_types::LsResult<()> {
     let store = WorkbenchStore::open(&state_dir)?;
     let model_paths = discover_models(Some(&models_dir));
-    let model = model_paths
+    let model = ["conv_bi_gru_ctc_seed303", "conv_bi_gru_ctc_seed202", "conv_bi_gru_ctc_seed101"]
         .iter()
-        .find(|p| p.to_string_lossy().contains("conv_bi_gru_ctc_seed101"))
-        .or_else(|| model_paths.first())
-        .and_then(|p| LoadedModel::load(p).ok());
+        .find_map(|pat| {
+            model_paths
+                .iter()
+                .find(|p| p.to_string_lossy().contains(pat))
+                .and_then(|p| LoadedModel::load(p).ok())
+        })
+        .or_else(|| model_paths.first().and_then(|p| LoadedModel::load(p).ok()));
 
     let state = Arc::new(AppState {
         store: Mutex::new(store),

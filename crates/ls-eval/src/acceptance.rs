@@ -80,14 +80,15 @@ pub fn discover_models(models_dir: Option<&Path>) -> Vec<PathBuf> {
 }
 
 fn pick_primary_model(models: &[PathBuf]) -> Option<LoadedModel> {
-    // Prefer conv_bi_gru_ctc_seed101 if present, else first available valid model.
-    for p in models {
-        if p.file_name()
-            .and_then(|s| s.to_str())
-            .is_some_and(|n| n.contains("conv_bi_gru_ctc_seed101"))
-        {
-            if let Ok(m) = LoadedModel::load(p) {
-                return Some(m);
+    for target in ["conv_bi_gru_ctc_seed303", "conv_bi_gru_ctc_seed202", "conv_bi_gru_ctc_seed101"] {
+        for p in models {
+            if p.file_name()
+                .and_then(|s| s.to_str())
+                .is_some_and(|n| n.contains(target))
+            {
+                if let Ok(m) = LoadedModel::load(p) {
+                    return Some(m);
+                }
             }
         }
     }
