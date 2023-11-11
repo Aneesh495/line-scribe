@@ -126,4 +126,20 @@ fn alto_validator_markdown_report_and_pdf_interpreter_work() {
     assert_eq!(spans[0].text, "hello");
     assert_eq!(spans[0].render_mode, 3);
     assert!((spans[0].bbox_top_left.x - 48.0).abs() < 1e-3);
+
+    let cmap = build_latin_tounicode_cmap();
+    assert!(cmap.contains("begincmap"));
+    let gray = ls_geom::GrayBuffer::new(640, 480, 0.96);
+    let tmp_dir = std::env::temp_dir().join(format!("ls-export-bundle-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp_dir);
+    let receipt = write_verified_export_bundle(&doc, &gray, CoordinateSpace::Original, &tmp_dir).unwrap();
+    assert!(receipt.pdf_alignment_passed);
+    assert!(receipt.alto_validation_passed);
+    assert!(receipt.archival_validation_passed);
+    assert_eq!(receipt.files_sha256.len(), 8);
+
+    let pdf_bytes = std::fs::read(tmp_dir.join("searchable.pdf")).unwrap();
+    let objs = parse_pdf_object_directory(&pdf_bytes).unwrap();
+    assert!(objs.len() >= 4);
+    let _ = std::fs::remove_dir_all(&tmp_dir);
 }
