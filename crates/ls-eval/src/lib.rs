@@ -1,18 +1,22 @@
 pub mod acceptance;
+pub mod calibration_suite;
 pub mod drift_detector;
 pub mod error_taxonomy;
 pub mod external_corpus;
 pub mod fixtures;
+pub mod golden_benchmarks;
 pub mod processor;
 pub mod profiler;
 pub mod statistics;
 pub mod verifier;
 
 pub use acceptance::*;
+pub use calibration_suite::*;
 pub use drift_detector::*;
 pub use error_taxonomy::*;
 pub use external_corpus::*;
 pub use fixtures::*;
+pub use golden_benchmarks::*;
 pub use processor::*;
 pub use profiler::*;
 pub use statistics::*;
