@@ -14,6 +14,7 @@ ls-eval = { path = "../ls-eval" }
 ls-export = { path = "../ls-export" }
 ls-geom = { path = "../ls-geom" }
 ls-infer = { path = "../ls-infer" }
+ls-layout = { path = "../ls-layout" }
 ls-store = { path = "../ls-store" }
 ls-types = { path = "../ls-types" }
 serde = { workspace = true }
