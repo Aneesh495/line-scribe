@@ -1,3 +1,5 @@
+mod commands_extended;
+
 use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -151,6 +153,29 @@ enum Commands {
         training_summary: Option<PathBuf>,
         #[arg(long, default_value = "HEAD")]
         source_revision: String,
+    },
+    /// Run 6-archetype golden geometry/layout regression benchmark
+    BenchmarkGolden {
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Export full 8-format archival bundle with verification receipt for a stored page
+    ExportBundle {
+        #[arg(long)]
+        page_id: String,
+        #[arg(long, default_value = "data/workbench")]
+        state_dir: PathBuf,
+        #[arg(long, default_value = "evidence/export_bundle")]
+        out_dir: PathBuf,
+        #[arg(long)]
+        image: Option<PathBuf>,
+    },
+    /// Audit an LSWT0001 model checkpoint and verify SQLite schema/integrity
+    AuditModel {
+        #[arg(long)]
+        checkpoint: PathBuf,
+        #[arg(long)]
+        state_dir: Option<PathBuf>,
     },
 }
 
@@ -456,6 +481,28 @@ fn run() -> Result<(), LineScribeError> {
             );
             write_atomic_bytes(&out_dir.join("RELEASE_EVIDENCE.md"), release_md.as_bytes())?;
             println!("{}", serde_json::to_string_pretty(&manifest)?);
+        }
+        Commands::BenchmarkGolden { out } => {
+            commands_extended::run_golden_cli(out.as_deref(), &cfg)?;
+        }
+        Commands::ExportBundle {
+            page_id,
+            state_dir,
+            out_dir,
+            image,
+        } => {
+            commands_extended::run_export_bundle_cli(
+                &state_dir,
+                &page_id,
+                &out_dir,
+                image.as_deref(),
+            )?;
+        }
+        Commands::AuditModel {
+            checkpoint,
+            state_dir,
+        } => {
+            commands_extended::audit_model_and_store_cli(&checkpoint, state_dir.as_deref())?;
         }
     }
 
