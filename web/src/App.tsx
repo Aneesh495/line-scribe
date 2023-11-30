@@ -3,12 +3,17 @@ import { api } from './api';
 import { BatchManager } from './components/BatchManager';
 import { CalibrationMetricsView } from './components/CalibrationMetricsView';
 import { DewarpDiagnostics } from './components/DewarpDiagnostics';
+import { EnsembleCompareView } from './components/EnsembleCompareView';
 import { ErrorTaxonomyPanel } from './components/ErrorTaxonomyPanel';
 import { ExclusionMaskTool } from './components/ExclusionMaskTool';
 import { ExportPreviewModal } from './components/ExportPreviewModal';
+import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { LatticeInspector } from './components/LatticeInspector';
+import { LayoutGraphViewer } from './components/LayoutGraphViewer';
 import { PageCanvas } from './components/PageCanvas';
+import { PdfAuditModal } from './components/PdfAuditModal';
 import { RevisionHistoryDrawer } from './components/RevisionHistoryDrawer';
+import { RiskCoverageChart } from './components/RiskCoverageChart';
 import { ScriptGateMatrix } from './components/ScriptGateMatrix';
 import { TranscriptEditor } from './components/TranscriptEditor';
 import { PageDocument, PdfAlignmentAudit, WorklistItem } from './types';
@@ -28,6 +33,7 @@ export const App: React.FC = () => {
   const [consented, setConsented] = useState(true);
   const [glossaryInput, setGlossaryInput] = useState('Eleanor, Vance, ledger');
   const [pdfAudit, setPdfAudit] = useState<PdfAlignmentAudit | null>(null);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
 
@@ -215,8 +221,12 @@ export const App: React.FC = () => {
             </>
           )}
           <button onClick={handleExportActiveLearning}>Export Active Learning</button>
+          <button onClick={() => setShowShortcuts(true)} title="Keyboard Shortcuts">
+            Shortcuts (?)
+          </button>
         </div>
       </header>
+      <KeyboardShortcutsModal open={showShortcuts} onClose={() => setShowShortcuts(false)} />
 
       {(statusMsg || errorMsg) && (
         <div className={`banner ${errorMsg ? 'banner-err' : 'banner-ok'}`}>
@@ -298,8 +308,11 @@ export const App: React.FC = () => {
                   }}
                 />
                 <LatticeInspector line={selectedLine} />
+                <EnsembleCompareView doc={doc} selectedLine={selectedLine ?? null} />
+                <LayoutGraphViewer doc={doc} onSelectLine={(id) => setSelectedLineId(id)} />
                 <DewarpDiagnostics doc={doc} />
                 <CalibrationMetricsView doc={doc} />
+                <RiskCoverageChart doc={doc} />
                 <ErrorTaxonomyPanel doc={doc} />
               </section>
 
@@ -367,6 +380,7 @@ export const App: React.FC = () => {
                     onExportActiveLearning={handleExportActiveLearning}
                   />
                   <ExportPreviewModal doc={doc} />
+                  <PdfAuditModal audit={pdfAudit} onRunAudit={handleVerifyPdf} />
                   <ScriptGateMatrix />
                 </div>
               </section>

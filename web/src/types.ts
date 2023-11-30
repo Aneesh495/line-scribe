@@ -133,6 +133,7 @@ export interface PageLayout {
   columns: { id: string; column_index: number; bbox: BBox; original_bbox: BBox; reading_rank: number }[];
   margin_annotations: { id: string; side: string; bbox: BBox; original_bbox: BBox; anchor_line_id: string | null }[];
   lines: LineSegment[];
+  reading_order_edges: { from_line_id: string; to_line_id: string; relation: string }[];
   ruled_lines_detected: boolean;
   faded_paper_score: number;
   detected_rotation_deg: number;

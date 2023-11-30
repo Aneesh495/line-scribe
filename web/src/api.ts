@@ -96,4 +96,27 @@ export const api = {
       consented_pages: number;
       leakage_checked: boolean;
     }>('/api/active-learning/export', { method: 'POST' }),
+
+  validateAlto: (pageId: string) =>
+    requestJson<{
+      valid: boolean;
+      lines_checked: number;
+      strings_checked: number;
+      findings: string[];
+    }>(`/api/pages/${encodeURIComponent(pageId)}/validate-alto`),
+
+  getPageStructure: (pageId: string) =>
+    requestJson<{
+      page_id: string;
+      paragraphs: {
+        paragraph_id: string;
+        column_id: string;
+        kind: string;
+        line_ids: string[];
+      }[];
+      dag_validation: { valid: boolean; error: string | null };
+    }>(`/api/pages/${encodeURIComponent(pageId)}/structure`),
+
+  listModels: () =>
+    requestJson<{ models_dir: string; checkpoints: string[] }>('/api/models/list'),
 };
