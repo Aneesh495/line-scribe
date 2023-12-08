@@ -6,7 +6,9 @@ pub mod geometry;
 pub mod layout;
 pub mod recognition;
 pub mod revision;
+pub mod serialization;
 pub mod telemetry;
+pub mod validators;
 pub mod verification;
 
 pub use alphabet::*;
@@ -17,5 +19,7 @@ pub use geometry::*;
 pub use layout::*;
 pub use recognition::*;
 pub use revision::*;
+pub use serialization::*;
 pub use telemetry::*;
+pub use validators::*;
 pub use verification::*;
