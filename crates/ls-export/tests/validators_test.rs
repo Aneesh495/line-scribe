@@ -142,4 +142,15 @@ fn alto_validator_markdown_report_and_pdf_interpreter_work() {
     let objs = parse_pdf_object_directory(&pdf_bytes).unwrap();
     assert!(objs.len() >= 4);
     let _ = std::fs::remove_dir_all(&tmp_dir);
+
+    let iiif = export_iiif_v3_manifest(&doc, "https://archive.local/iiif", CoordinateSpace::Original).unwrap();
+    assert!(iiif.contains("http://iiif.io/api/presentation/3/context.json"));
+    assert!(iiif.contains("supplementing"));
+
+    let diff_html = export_revision_diff_html(&doc);
+    assert!(diff_html.contains("<span class=\"del\">w0rld</span>"));
+    assert!(diff_html.contains("<span class=\"ins\">world</span>"));
+
+    let tz = compute_pdf_horizontal_scale_tz("world", 12.0, 48.0);
+    assert!(tz > 80.0 && tz < 300.0);
 }
