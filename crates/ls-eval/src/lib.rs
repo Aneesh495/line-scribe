@@ -1,5 +1,7 @@
+pub mod ablation_harness;
 pub mod acceptance;
 pub mod calibration_suite;
+pub mod corpus_metrics;
 pub mod drift_detector;
 pub mod error_taxonomy;
 pub mod external_corpus;
@@ -10,8 +12,10 @@ pub mod profiler;
 pub mod statistics;
 pub mod verifier;
 
+pub use ablation_harness::*;
 pub use acceptance::*;
 pub use calibration_suite::*;
+pub use corpus_metrics::*;
 pub use drift_detector::*;
 pub use error_taxonomy::*;
 pub use external_corpus::*;
