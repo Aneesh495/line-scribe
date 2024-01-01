@@ -1,4 +1,5 @@
 pub mod routes_extended;
+pub mod search_routes;
 
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
@@ -430,6 +431,7 @@ pub fn build_router(state: Arc<AppState>, web_dist_dir: Option<&Path>) -> Router
         .route("/api/pages/:page_id/verify-pdf", get(verify_pdf_endpoint))
         .route("/api/active-learning/export", post(export_active_learning_endpoint))
         .merge(routes_extended::extended_router())
+        .merge(search_routes::search_and_provenance_router())
         .layer(CorsLayer::permissive())
         .with_state(state);
 

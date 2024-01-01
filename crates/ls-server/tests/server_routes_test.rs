@@ -73,4 +73,16 @@ async fn server_endpoints_serve_demo_exports_and_validation() {
     let (st6, golden) = http_request(&addr, "GET", "/api/benchmark/golden", "").await;
     assert_eq!(st6, 200);
     assert!(golden.contains("\"all_passed\":true"));
+
+    let (st7, iiif) = http_request(&addr, "GET", "/api/pages/oblique-demo-page/export/iiif", "").await;
+    assert_eq!(st7, 200);
+    assert!(iiif.contains("Manifest"));
+
+    let (st8, search_res) = http_request(&addr, "GET", "/api/search?q=Vance", "").await;
+    assert_eq!(st8, 200);
+    assert!(search_res.contains("hits"));
+
+    let (st9, health_mat) = http_request(&addr, "GET", "/api/corpus/health", "").await;
+    assert_eq!(st9, 200);
+    assert!(health_mat.contains("overall"));
 }
