@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from './api';
+import { AblationDashboard } from './components/AblationDashboard';
 import { BatchManager } from './components/BatchManager';
 import { CalibrationMetricsView } from './components/CalibrationMetricsView';
 import { DewarpDiagnostics } from './components/DewarpDiagnostics';
@@ -7,11 +8,14 @@ import { EnsembleCompareView } from './components/EnsembleCompareView';
 import { ErrorTaxonomyPanel } from './components/ErrorTaxonomyPanel';
 import { ExclusionMaskTool } from './components/ExclusionMaskTool';
 import { ExportPreviewModal } from './components/ExportPreviewModal';
+import { IiifAndSearchPanel } from './components/IiifAndSearchPanel';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { LatticeInspector } from './components/LatticeInspector';
 import { LayoutGraphViewer } from './components/LayoutGraphViewer';
+import { LedgerTablePreview } from './components/LedgerTablePreview';
 import { PageCanvas } from './components/PageCanvas';
 import { PdfAuditModal } from './components/PdfAuditModal';
+import { ProvenanceLedgerPanel } from './components/ProvenanceLedgerPanel';
 import { RevisionHistoryDrawer } from './components/RevisionHistoryDrawer';
 import { RiskCoverageChart } from './components/RiskCoverageChart';
 import { ScriptGateMatrix } from './components/ScriptGateMatrix';
@@ -314,6 +318,8 @@ export const App: React.FC = () => {
                 <CalibrationMetricsView doc={doc} />
                 <RiskCoverageChart doc={doc} />
                 <ErrorTaxonomyPanel doc={doc} />
+                <LedgerTablePreview doc={doc} />
+                <AblationDashboard revisionKey={doc.revisions.length} />
               </section>
 
               <section className="pane-right">
@@ -381,6 +387,20 @@ export const App: React.FC = () => {
                   />
                   <ExportPreviewModal doc={doc} />
                   <PdfAuditModal audit={pdfAudit} onRunAudit={handleVerifyPdf} />
+                  <IiifAndSearchPanel
+                    doc={doc}
+                    onSelectPageLine={(pid, lid) => {
+                      if (pid === doc.page_id) {
+                        setSelectedLineId(lid);
+                      } else {
+                        api.getPage(pid).then((d) => {
+                          setDoc(d);
+                          setSelectedLineId(lid);
+                        });
+                      }
+                    }}
+                  />
+                  <ProvenanceLedgerPanel doc={doc} />
                   <ScriptGateMatrix />
                 </div>
               </section>
