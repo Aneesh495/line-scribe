@@ -1,4 +1,5 @@
 mod commands_extended;
+mod diagnostics_commands;
 
 use std::fs;
 use std::path::PathBuf;
@@ -176,6 +177,30 @@ enum Commands {
         checkpoint: PathBuf,
         #[arg(long)]
         state_dir: Option<PathBuf>,
+    },
+    /// Run all 12 handwriting torture scenarios and audit round-trip bounds
+    TortureSuite {
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Compare all discovered trained checkpoints head-to-head
+    CompareModels {
+        #[arg(long, default_value = "models/trained")]
+        models_dir: PathBuf,
+    },
+    /// Compact stored workbench pages into a SHA-256 verified LSWF archive shard
+    PackArchive {
+        #[arg(long, default_value = "data/workbench")]
+        state_dir: PathBuf,
+        #[arg(long, default_value = "shard-01")]
+        shard_id: String,
+        #[arg(long, default_value = "evidence/archive.lswf")]
+        out_file: PathBuf,
+    },
+    /// Verify byte-level PDF xref offsets and ToUnicode table on a PDF file
+    VerifyPdfXref {
+        #[arg(long)]
+        pdf: PathBuf,
     },
 }
 
@@ -503,6 +528,22 @@ fn run() -> Result<(), LineScribeError> {
             state_dir,
         } => {
             commands_extended::audit_model_and_store_cli(&checkpoint, state_dir.as_deref())?;
+        }
+        Commands::TortureSuite { out } => {
+            diagnostics_commands::run_torture_suite_cli(out.as_deref(), &cfg)?;
+        }
+        Commands::CompareModels { models_dir } => {
+            diagnostics_commands::compare_models_cli(&models_dir, &cfg)?;
+        }
+        Commands::PackArchive {
+            state_dir,
+            shard_id,
+            out_file,
+        } => {
+            diagnostics_commands::pack_archive_cli(&state_dir, &shard_id, &out_file)?;
+        }
+        Commands::VerifyPdfXref { pdf } => {
+            diagnostics_commands::verify_pdf_xref_cli(&pdf)?;
         }
     }
 
