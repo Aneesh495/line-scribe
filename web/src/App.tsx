@@ -2,13 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { api } from './api';
 import { AblationDashboard } from './components/AblationDashboard';
 import { BatchManager } from './components/BatchManager';
+import { BatchProgressPanel } from './components/BatchProgressPanel';
 import { CalibrationMetricsView } from './components/CalibrationMetricsView';
 import { DewarpDiagnostics } from './components/DewarpDiagnostics';
 import { EnsembleCompareView } from './components/EnsembleCompareView';
 import { ErrorTaxonomyPanel } from './components/ErrorTaxonomyPanel';
 import { ExclusionMaskTool } from './components/ExclusionMaskTool';
 import { ExportPreviewModal } from './components/ExportPreviewModal';
+import { ForcedAlignmentInspector } from './components/ForcedAlignmentInspector';
+import { GlossaryManagerPanel } from './components/GlossaryManagerPanel';
 import { IiifAndSearchPanel } from './components/IiifAndSearchPanel';
+import { InteractiveExclusionOverlay } from './components/InteractiveExclusionOverlay';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { LatticeInspector } from './components/LatticeInspector';
 import { LayoutGraphViewer } from './components/LayoutGraphViewer';
@@ -312,6 +316,7 @@ export const App: React.FC = () => {
                   }}
                 />
                 <LatticeInspector line={selectedLine} />
+                <ForcedAlignmentInspector line={selectedLine ?? null} />
                 <EnsembleCompareView doc={doc} selectedLine={selectedLine ?? null} />
                 <LayoutGraphViewer doc={doc} onSelectLine={(id) => setSelectedLineId(id)} />
                 <DewarpDiagnostics doc={doc} />
@@ -319,6 +324,7 @@ export const App: React.FC = () => {
                 <RiskCoverageChart doc={doc} />
                 <ErrorTaxonomyPanel doc={doc} />
                 <LedgerTablePreview doc={doc} />
+                <GlossaryManagerPanel doc={doc} />
                 <AblationDashboard revisionKey={doc.revisions.length} />
               </section>
 
@@ -367,6 +373,16 @@ export const App: React.FC = () => {
                         .catch((e) => setErrorMsg(String(e)))
                     }
                   />
+                  <InteractiveExclusionOverlay
+                    doc={doc}
+                    onToggleExclude={(lid, ex) =>
+                      api
+                        .excludeLine(doc.page_id, lid, ex)
+                        .then(setDoc)
+                        .catch((e) => setErrorMsg(String(e)))
+                    }
+                  />
+                  <BatchProgressPanel pages={pages} />
                   <RevisionHistoryDrawer
                     doc={doc}
                     onUndo={() => api.undo(doc.page_id).then(setDoc).catch((e) => setErrorMsg(String(e)))}

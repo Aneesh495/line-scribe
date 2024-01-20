@@ -132,6 +132,7 @@ export interface PageLayout {
   page_id: string;
   columns: { id: string; column_index: number; bbox: BBox; original_bbox: BBox; reading_rank: number }[];
   margin_annotations: { id: string; side: string; bbox: BBox; original_bbox: BBox; anchor_line_id: string | null }[];
+  exclusion_masks?: { id: string; bbox: BBox; original_bbox: BBox; reason: string; user_defined: boolean }[];
   lines: LineSegment[];
   reading_order_edges: { from_line_id: string; to_line_id: string; relation: string }[];
   ruled_lines_detected: boolean;
