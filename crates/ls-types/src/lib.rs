@@ -1,4 +1,5 @@
 pub mod alphabet;
+pub mod audit_events;
 pub mod config;
 pub mod contracts;
 pub mod error;
@@ -12,6 +13,7 @@ pub mod validators;
 pub mod verification;
 
 pub use alphabet::*;
+pub use audit_events::*;
 pub use config::*;
 pub use contracts::*;
 pub use error::*;

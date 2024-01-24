@@ -105,4 +105,13 @@ fn page_document_invariant_validator_catches_bad_effective_text() {
         assert_page_document_valid(&doc).unwrap_err().code(),
         ErrorCode::RevisionInvariantViolation
     );
+
+    let matrix = build_script_capability_matrix();
+    assert_eq!(matrix.active_scripts, vec![ScriptCode::LatinEnglish]);
+    assert!(matrix.gated_scripts.len() >= 4);
+    assert!(assert_script_authorized(ScriptCode::LatinEnglish).is_ok());
+    assert_eq!(
+        assert_script_authorized(ScriptCode::Arabic).unwrap_err().code(),
+        ErrorCode::UnsupportedScript
+    );
 }
