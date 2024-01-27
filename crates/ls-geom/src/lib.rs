@@ -1,3 +1,4 @@
+pub mod adaptive_deskew;
 pub mod bilateral_denoise;
 pub mod clahe;
 pub mod color_calibration;
@@ -23,6 +24,7 @@ pub mod stroke_skeleton;
 pub mod stroke_width_map;
 pub mod vanishing_point;
 
+pub use adaptive_deskew::*;
 pub use bilateral_denoise::*;
 pub use clahe::*;
 pub use color_calibration::*;
