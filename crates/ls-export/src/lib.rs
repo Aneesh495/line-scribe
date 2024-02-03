@@ -1,6 +1,8 @@
 pub mod alto;
 pub mod alto_validator;
+pub mod archival_mets_pkg;
 pub mod comparison_report;
+pub mod concordance_index;
 pub mod difftool_export;
 pub mod exporter_bundle;
 pub mod hocr_page_validator;
@@ -19,7 +21,9 @@ pub mod text;
 
 pub use alto::*;
 pub use alto_validator::*;
+pub use archival_mets_pkg::*;
 pub use comparison_report::*;
+pub use concordance_index::*;
 pub use difftool_export::*;
 pub use exporter_bundle::*;
 pub use hocr_page_validator::*;
