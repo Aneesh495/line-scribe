@@ -1,5 +1,6 @@
 pub mod baseline_fit;
 pub mod callout_detector;
+pub mod column_separator;
 pub mod columns;
 pub mod connected_components;
 pub mod crop;
@@ -25,6 +26,7 @@ pub mod word_segmentation;
 
 pub use baseline_fit::*;
 pub use callout_detector::*;
+pub use column_separator::*;
 pub use columns::*;
 pub use connected_components::*;
 pub use crop::*;
