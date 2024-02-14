@@ -1,0 +1,113 @@
+use ls_export::*;
+use ls_geom::GrayBuffer;
+use ls_types::*;
+
+#[test]
+fn cross_format_parity_audit_passes_all_7_archival_formats() {
+    let gray = GrayBuffer::new(420, 280, 0.96);
+    let line = LineTranscript {
+        line_id: "l1".into(),
+        reading_order: 0,
+        is_margin_annotation: false,
+        recognized_text: "archive clasp".into(),
+        corrected_text: None,
+        effective_text: "archive clasp".into(),
+        dewarped_bbox: BBox::new(24.0, 48.0, 190.0, 28.0),
+        original_bbox: BBox::new(24.0, 48.0, 190.0, 28.0),
+        confidence: 0.94,
+        confidence_lineage_hash: "lin-p".into(),
+        review_marker: ReviewMarker::None,
+        words: vec![
+            WordSpan {
+                id: "w1".into(),
+                line_id: "l1".into(),
+                word_index: 0,
+                recognized_text: "archive".into(),
+                corrected_text: None,
+                effective_text: "archive".into(),
+                dewarped_bbox: BBox::new(24.0, 48.0, 90.0, 28.0),
+                original_bbox: BBox::new(24.0, 48.0, 90.0, 28.0),
+                confidence: 0.95,
+                uncertain: false,
+                flagged_ambiguous: false,
+                protected_by_glossary: false,
+                prior_events: vec![],
+                char_spans: vec![],
+            },
+            WordSpan {
+                id: "w2".into(),
+                line_id: "l1".into(),
+                word_index: 1,
+                recognized_text: "clasp".into(),
+                corrected_text: None,
+                effective_text: "clasp".into(),
+                dewarped_bbox: BBox::new(124.0, 48.0, 80.0, 28.0),
+                original_bbox: BBox::new(124.0, 48.0, 80.0, 28.0),
+                confidence: 0.93,
+                uncertain: false,
+                flagged_ambiguous: false,
+                protected_by_glossary: false,
+                prior_events: vec![],
+                char_spans: vec![],
+            },
+        ],
+        char_spans: vec![],
+        lattice: LineLattice {
+            line_id: "l1".into(),
+            model_architecture: ModelArchitecture::ConvBiGruCtc,
+            model_seed: 303,
+            model_version: "v1".into(),
+            temperature: 1.0,
+            num_frames: 16,
+            raw_ctc_text: "archive clasp".into(),
+            beam_top_k: vec![],
+            frames: vec![],
+            mean_confidence: 0.94,
+            min_char_confidence: 0.93,
+            mean_entropy: 0.12,
+            confidence_lineage_hash: "lin-p".into(),
+        },
+    };
+    let doc = PageDocument {
+        page_id: "p-parity".into(),
+        source_filename: "parity.png".into(),
+        input_sha256: "sha-parity".into(),
+        writer_id: "w1".into(),
+        document_id: "d1".into(),
+        template_id: "t1".into(),
+        consented_for_active_learning: true,
+        original_width: 420,
+        original_height: 280,
+        dewarped_width: 420,
+        dewarped_height: 280,
+        status: WorklistStatus::Reviewed,
+        transform_chain: TransformChain::identity(420, 280),
+        round_trip_audit: RoundTripAudit {
+            samples: 81,
+            max_error_px: 0.0,
+            mean_error_px: 0.0,
+            tolerance_px: 1.5,
+            passed: true,
+        },
+        layout: PageLayout {
+            page_id: "p-parity".into(),
+            columns: vec![],
+            margin_annotations: vec![],
+            exclusion_masks: vec![],
+            lines: vec![],
+            reading_order_edges: vec![],
+            ruled_lines_detected: false,
+            faded_paper_score: 0.1,
+            detected_rotation_deg: 0.0,
+        },
+        lines: vec![line],
+        revisions: vec![],
+        undo_cursor: 0,
+        glossary: vec![],
+        last_error: None,
+        updated_at: "2026-12-26T00:00:00Z".into(),
+    };
+
+    let rep = run_cross_format_parity_audit(&doc, &gray, CoordinateSpace::Original).unwrap();
+    assert!(rep.all_passed);
+}
