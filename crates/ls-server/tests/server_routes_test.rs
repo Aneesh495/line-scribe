@@ -85,4 +85,16 @@ async fn server_endpoints_serve_demo_exports_and_validation() {
     let (st9, health_mat) = http_request(&addr, "GET", "/api/corpus/health", "").await;
     assert_eq!(st9, 200);
     assert!(health_mat.contains("overall"));
+
+    let (st10, mets_xml) = http_request(&addr, "GET", "/api/pages/oblique-demo-page/export/mets", "").await;
+    assert_eq!(st10, 200);
+    assert!(mets_xml.contains("http://www.loc.gov/METS/"));
+
+    let (st11, conc) = http_request(&addr, "GET", "/api/concordance", "").await;
+    assert_eq!(st11, 200);
+    assert!(conc.contains("unique_terms"));
+
+    let (st12, prof) = http_request(&addr, "GET", "/api/models/profile?width_px=320", "").await;
+    assert_eq!(st12, 200);
+    assert!(prof.contains("total_macs"));
 }
