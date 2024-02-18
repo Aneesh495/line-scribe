@@ -4,6 +4,7 @@ import { AblationDashboard } from './components/AblationDashboard';
 import { BatchManager } from './components/BatchManager';
 import { BatchProgressPanel } from './components/BatchProgressPanel';
 import { CalibrationMetricsView } from './components/CalibrationMetricsView';
+import { ConcordanceAndMetsPanel } from './components/ConcordanceAndMetsPanel';
 import { DewarpDiagnostics } from './components/DewarpDiagnostics';
 import { EnsembleCompareView } from './components/EnsembleCompareView';
 import { ErrorTaxonomyPanel } from './components/ErrorTaxonomyPanel';
@@ -20,6 +21,7 @@ import { LedgerTablePreview } from './components/LedgerTablePreview';
 import { PageCanvas } from './components/PageCanvas';
 import { PdfAuditModal } from './components/PdfAuditModal';
 import { ProvenanceLedgerPanel } from './components/ProvenanceLedgerPanel';
+import { QueueAndModelProfiler } from './components/QueueAndModelProfiler';
 import { RevisionHistoryDrawer } from './components/RevisionHistoryDrawer';
 import { RiskCoverageChart } from './components/RiskCoverageChart';
 import { ScriptGateMatrix } from './components/ScriptGateMatrix';
@@ -383,6 +385,8 @@ export const App: React.FC = () => {
                     }
                   />
                   <BatchProgressPanel pages={pages} />
+                  <QueueAndModelProfiler />
+                  <ConcordanceAndMetsPanel doc={doc} />
                   <RevisionHistoryDrawer
                     doc={doc}
                     onUndo={() => api.undo(doc.page_id).then(setDoc).catch((e) => setErrorMsg(String(e)))}
