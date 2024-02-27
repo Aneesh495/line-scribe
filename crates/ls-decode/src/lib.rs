@@ -21,6 +21,7 @@ pub mod pipeline;
 pub mod rejection_policy;
 pub mod spelling_context;
 pub mod uncertainty_decomposition;
+pub mod viterbi_lexicon_align;
 pub mod wfst_lattice;
 
 pub use bigram_lm::*;
@@ -46,4 +47,5 @@ pub use pipeline::*;
 pub use rejection_policy::*;
 pub use spelling_context::*;
 pub use uncertainty_decomposition::*;
+pub use viterbi_lexicon_align::*;
 pub use wfst_lattice::*;
