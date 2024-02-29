@@ -17,6 +17,7 @@ pub mod pdf_font_subset;
 pub mod pdf_objects;
 pub mod pdf_reader;
 pub mod pdf_text_extractor;
+pub mod svg_vector_annotations;
 pub mod teip5;
 pub mod text;
 
@@ -39,5 +40,6 @@ pub use pdf_font_subset::*;
 pub use pdf_objects::*;
 pub use pdf_reader::*;
 pub use pdf_text_extractor::*;
+pub use svg_vector_annotations::*;
 pub use teip5::*;
 pub use text::*;
