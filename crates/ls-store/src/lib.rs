@@ -1,6 +1,7 @@
 pub mod active_learning;
 pub mod active_learning_qa;
 pub mod al_balancer;
+pub mod audit_history_export;
 pub mod audit_log;
 pub mod batch_queue_manager;
 pub mod batch_scheduler;
@@ -21,6 +22,7 @@ pub mod worklist_journal;
 pub use active_learning::*;
 pub use active_learning_qa::*;
 pub use al_balancer::*;
+pub use audit_history_export::*;
 pub use audit_log::*;
 pub use batch_queue_manager::*;
 pub use batch_scheduler::*;
