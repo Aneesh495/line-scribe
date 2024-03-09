@@ -6,6 +6,7 @@ import { BatchProgressPanel } from './components/BatchProgressPanel';
 import { CalibrationMetricsView } from './components/CalibrationMetricsView';
 import { ConcordanceAndMetsPanel } from './components/ConcordanceAndMetsPanel';
 import { DewarpDiagnostics } from './components/DewarpDiagnostics';
+import { DriftAndTaxonomyModal } from './components/DriftAndTaxonomyModal';
 import { EnsembleCompareView } from './components/EnsembleCompareView';
 import { ErrorTaxonomyPanel } from './components/ErrorTaxonomyPanel';
 import { ExclusionMaskTool } from './components/ExclusionMaskTool';
@@ -386,6 +387,7 @@ export const App: React.FC = () => {
                   />
                   <BatchProgressPanel pages={pages} />
                   <QueueAndModelProfiler />
+                  <DriftAndTaxonomyModal doc={doc} />
                   <ConcordanceAndMetsPanel doc={doc} />
                   <RevisionHistoryDrawer
                     doc={doc}
