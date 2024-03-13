@@ -1,5 +1,6 @@
 pub mod attention_kernels;
 pub mod batch_engine;
+pub mod batch_predictor;
 pub mod beam_decoder_state;
 pub mod beam_profiler;
 pub mod conformer_block;
@@ -20,6 +21,7 @@ pub mod weights;
 
 pub use attention_kernels::*;
 pub use batch_engine::*;
+pub use batch_predictor::*;
 pub use beam_decoder_state::*;
 pub use beam_profiler::*;
 pub use conformer_block::*;
