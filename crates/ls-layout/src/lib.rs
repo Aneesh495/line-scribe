@@ -1,3 +1,4 @@
+pub mod baseline_bezier;
 pub mod baseline_fit;
 pub mod callout_detector;
 pub mod column_separator;
@@ -25,6 +26,7 @@ pub mod table_ledger_parser;
 pub mod voronoi_blocks;
 pub mod word_segmentation;
 
+pub use baseline_bezier::*;
 pub use baseline_fit::*;
 pub use callout_detector::*;
 pub use column_separator::*;
