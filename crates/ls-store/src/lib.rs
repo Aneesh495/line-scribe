@@ -1,4 +1,5 @@
 pub mod active_learning;
+pub mod active_learning_pipeline;
 pub mod active_learning_qa;
 pub mod al_balancer;
 pub mod audit_history_export;
@@ -20,6 +21,7 @@ pub mod worklist_exporter;
 pub mod worklist_journal;
 
 pub use active_learning::*;
+pub use active_learning_pipeline::*;
 pub use active_learning_qa::*;
 pub use al_balancer::*;
 pub use audit_history_export::*;
