@@ -1,5 +1,6 @@
 pub mod ablation_harness;
 pub mod acceptance;
+pub mod acceptance_report_builder;
 pub mod calibration_suite;
 pub mod corpus_metrics;
 pub mod cross_seed_variance;
@@ -19,6 +20,7 @@ pub mod verifier;
 
 pub use ablation_harness::*;
 pub use acceptance::*;
+pub use acceptance_report_builder::*;
 pub use calibration_suite::*;
 pub use corpus_metrics::*;
 pub use cross_seed_variance::*;

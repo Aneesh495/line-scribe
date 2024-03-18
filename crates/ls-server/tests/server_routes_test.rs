@@ -97,4 +97,18 @@ async fn server_endpoints_serve_demo_exports_and_validation() {
     let (st12, prof) = http_request(&addr, "GET", "/api/models/profile?width_px=320", "").await;
     assert_eq!(st12, 200);
     assert!(prof.contains("total_macs"));
+
+    let (st13, forensics) = http_request(&addr, "GET", "/api/audit/forensics", "").await;
+    assert_eq!(st13, 200);
+    assert!(forensics.contains("total_pages"));
+
+    let (st14, flipbook) = http_request(&addr, "GET", "/api/export/flipbook.html", "").await;
+    assert_eq!(st14, 200);
+    assert!(flipbook.contains("Line Scribe Archival Flipbook"));
+
+    let (st15, scripts) = http_request(&addr, "GET", "/api/capabilities/scripts", "").await;
+    assert_eq!(st15, 200);
+    assert!(scripts.contains("active_scripts"));
+    assert!(scripts.contains("gated_scripts"));
+    assert!(scripts.to_lowercase().contains("latin"));
 }

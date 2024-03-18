@@ -1,3 +1,4 @@
+pub mod audit_api_routes;
 pub mod batch_routes;
 pub mod routes_extended;
 pub mod search_routes;
@@ -434,6 +435,7 @@ pub fn build_router(state: Arc<AppState>, web_dist_dir: Option<&Path>) -> Router
         .merge(routes_extended::extended_router())
         .merge(search_routes::search_and_provenance_router())
         .merge(batch_routes::batch_and_concordance_router())
+        .merge(audit_api_routes::audit_and_compliance_router())
         .layer(CorsLayer::permissive())
         .with_state(state);
 

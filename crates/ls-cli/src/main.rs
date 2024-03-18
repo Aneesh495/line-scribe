@@ -1,3 +1,4 @@
+mod audit_cli;
 mod commands_extended;
 mod diagnostics_commands;
 
@@ -202,6 +203,22 @@ enum Commands {
         #[arg(long)]
         pdf: PathBuf,
     },
+    /// Export standalone HTML flipbook and KWIC concordance CSV across stored pages
+    FlipbookExport {
+        #[arg(long, default_value = "data/workbench")]
+        state_dir: PathBuf,
+        #[arg(long, default_value = "evidence/flipbook")]
+        out_dir: PathBuf,
+    },
+    /// Emit operator revision forensics JSON and CSV audit ledger
+    ForensicsAudit {
+        #[arg(long, default_value = "data/workbench")]
+        state_dir: PathBuf,
+        #[arg(long, default_value = "evidence/forensics")]
+        out_dir: PathBuf,
+    },
+    /// Print active and gated script capability policy matrix
+    ScriptCapabilities,
 }
 
 fn load_best_model(models_dir: Option<&PathBuf>) -> Option<LoadedModel> {
@@ -544,6 +561,15 @@ fn run() -> Result<(), LineScribeError> {
         }
         Commands::VerifyPdfXref { pdf } => {
             diagnostics_commands::verify_pdf_xref_cli(&pdf)?;
+        }
+        Commands::FlipbookExport { state_dir, out_dir } => {
+            audit_cli::run_flipbook_and_concordance_cli(&state_dir, &out_dir)?;
+        }
+        Commands::ForensicsAudit { state_dir, out_dir } => {
+            audit_cli::run_forensics_audit_cli(&state_dir, &out_dir)?;
+        }
+        Commands::ScriptCapabilities => {
+            audit_cli::print_script_capabilities_cli()?;
         }
     }
 
