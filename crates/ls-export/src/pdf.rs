@@ -101,10 +101,10 @@ pub fn export_searchable_pdf(
                 CoordinateSpace::Original => w.original_bbox,
                 CoordinateSpace::Dewarped => w.dewarped_bbox,
             };
-            let font_size = (wb.height * 0.72).clamp(6.0, 96.0);
+            let font_size = (wb.height * 0.72).clamp(2.5, 96.0);
             // Approximate Helvetica glyph width ~ 0.52 * font_size per char; scale horizontally to match wb.width
             let est_unscaled_w = (text.chars().count().max(1) as f64) * font_size * 0.52;
-            let sx = (wb.width / est_unscaled_w).clamp(0.25, 4.0);
+            let sx = (wb.width / est_unscaled_w).clamp(0.05, 16.0);
             let pdf_x = wb.x.max(0.0);
             let pdf_y_baseline = (ph - (wb.y + wb.height * 0.80)).clamp(1.0, ph - 1.0);
             content.push_str(&format!(

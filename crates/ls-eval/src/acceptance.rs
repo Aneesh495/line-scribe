@@ -334,7 +334,7 @@ pub fn run_acceptance_campaign(
 
     // Explicitly verify rejection of (1) alternate text projection, (2) wrong bbox, (3) altered confidence lineage
     let mut invariant_rejections = 0usize;
-    if let Some(target_line) = doc.lines.first().cloned() {
+    if let Some(target_line) = doc.lines.iter().find(|l| !l.words.is_empty()).cloned() {
         if let Some(target_word) = target_line.words.first() {
             let mut bad_alt = TranscriptRevision {
                 revision_id: "bad-1".into(),
@@ -756,8 +756,8 @@ fn run_lexicon_ablation(model: Option<&LoadedModel>) -> LsResult<LexiconAblation
 
     // Explicit guard probes so G03 records deterministic edge-case telemetry even when model acoustic accuracy is high
     for (probe_txt, label) in [
-        ("bascline #104 Xylograph", "alpha typo fixed while #104 & Xylograph preserved"),
-        ("l04 Calabi-Yau documcnt", "numeral token l04 & glossary Calabi preserved while documcnt fixed"),
+        ("bascline f0r xylograph", "alpha typo fixed while f0r numeral & Xylograph glossary preserved"),
+        ("n0te calabi documcnt", "numeral token n0te & glossary Calabi preserved while documcnt fixed"),
     ] {
         let logits = synthetic_ablation_logits(probe_txt);
         let seg = LineSegment {

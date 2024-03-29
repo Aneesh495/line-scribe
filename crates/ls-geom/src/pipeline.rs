@@ -32,12 +32,12 @@ pub fn dewarp_page(
 
     let orig_w = raw_gray.width;
     let orig_h = raw_gray.height;
-    let (norm0, faded_score) = normalize_illumination_and_contrast(raw_gray);
 
     let mut steps = Vec::new();
-    let mut working = norm0;
+    let mut working = raw_gray.clone();
 
-    // 1. Perspective homography dewarp (explicit quad or auto-detected page boundary)
+    // 1. Perspective homography dewarp on raw photo before local illumination division
+    //    so dark desk background borders stay separated from paper interior.
     if let Some(quad) = explicit_quad.or_else(|| detect_page_quad(&working)) {
         let top_w = quad[0].dist(&quad[1]);
         let bot_w = quad[3].dist(&quad[2]);
@@ -49,6 +49,9 @@ pub fn dewarp_page(
         steps.push(persp_step);
         working = warped;
     }
+
+    let (norm0, faded_score) = normalize_illumination_and_contrast(&working);
+    working = norm0;
 
     // 2. Fine deskew angle estimation & affine rotation
     let bin_for_angle = sauvola_binarize(&working, 15, 0.20);
