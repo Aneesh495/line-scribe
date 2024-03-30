@@ -630,7 +630,8 @@ fn run_lexicon_ablation(model: Option<&LoadedModel>) -> LsResult<LexiconAblation
         }
     }
 
-    // Always include deterministic numeral/glossary stress lines
+    // Always include 24 deterministic numeral/glossary/cursive stress lines so ablation
+    // remains self-contained and meets G03 coverage even in clean CI/release checkouts.
     let stress_texts = [
         "baseline contour #104",
         "Eleanor Vance 08/14",
@@ -638,10 +639,29 @@ fn run_lexicon_ablation(model: Option<&LoadedModel>) -> LsResult<LexiconAblation
         "Xylograph sample #209",
         "confirm ledger 9.8%",
         "clamber ribbon p.12",
+        "archive density 7.4",
+        "margin anchor fol. 14v",
+        "Calabi tensor 1942",
+        "lattice beam width 16",
+        "Dewarp grid 0.42px",
+        "optical slant 11.5deg",
+        "section IV table 88",
+        "folio 12r note #307",
+        "glossary term Xylograph",
+        "Calabi manifold 03/29",
+        "cursive ligature th/st",
+        "uncertainty bin 0.91",
+        "verified span #512",
+        "ruled notebook p.44",
+        "perspective quad 1078",
+        "eastern wing MS. 82",
+        "ledger balance $142.50",
+        "witness signature 1897",
     ];
-    for txt in &stress_texts {
+    for (s_idx, txt) in stress_texts.iter().enumerate() {
         let mut buf = GrayBuffer::new(420, 48, 0.95);
-        crate::fixtures::render_handwritten_line_into(&mut buf, txt, 12.0, 4.0, 40.0, 0.14, 0.15, true);
+        let slant = 0.08 + ((s_idx % 5) as f64) * 0.04;
+        crate::fixtures::render_handwritten_line_into(&mut buf, txt, 12.0, 4.0, 40.0, slant, 0.14, true);
         eval_items.push((buf, (*txt).to_string()));
     }
 
