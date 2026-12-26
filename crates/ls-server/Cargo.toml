@@ -1,0 +1,22 @@
+[package]
+name = "ls-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+base64 = { workspace = true }
+image = { workspace = true }
+ls-decode = { path = "../ls-decode" }
+ls-eval = { path = "../ls-eval" }
+ls-export = { path = "../ls-export" }
+ls-geom = { path = "../ls-geom" }
+ls-infer = { path = "../ls-infer" }
+ls-store = { path = "../ls-store" }
+ls-types = { path = "../ls-types" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tower-http = { workspace = true }
