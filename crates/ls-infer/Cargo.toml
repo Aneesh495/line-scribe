@@ -8,6 +8,7 @@ authors.workspace = true
 [dependencies]
 ls-geom = { path = "../ls-geom" }
 ls-types = { path = "../ls-types" }
+rayon = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
