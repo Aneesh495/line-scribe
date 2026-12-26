@@ -8,6 +8,9 @@ members = [
   "crates/ls-decode",
   "crates/ls-export",
   "crates/ls-store",
+  "crates/ls-eval",
+  "crates/ls-server",
+  "crates/ls-cli",
 ]
 
 [workspace.package]
