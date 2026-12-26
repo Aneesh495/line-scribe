@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { api } from './api';
+import { BatchManager } from './components/BatchManager';
+import { CalibrationMetricsView } from './components/CalibrationMetricsView';
+import { DewarpDiagnostics } from './components/DewarpDiagnostics';
+import { ExclusionMaskTool } from './components/ExclusionMaskTool';
 import { LatticeInspector } from './components/LatticeInspector';
 import { PageCanvas } from './components/PageCanvas';
+import { RevisionHistoryDrawer } from './components/RevisionHistoryDrawer';
 import { TranscriptEditor } from './components/TranscriptEditor';
 import { PageDocument, PdfAlignmentAudit, WorklistItem } from './types';
 
@@ -290,6 +295,8 @@ export const App: React.FC = () => {
                   }}
                 />
                 <LatticeInspector line={selectedLine} />
+                <DewarpDiagnostics doc={doc} />
+                <CalibrationMetricsView doc={doc} />
               </section>
 
               <section className="pane-right">
@@ -327,6 +334,35 @@ export const App: React.FC = () => {
                       .catch((e) => setErrorMsg(String(e)))
                   }
                 />
+                <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <ExclusionMaskTool
+                    doc={doc}
+                    onToggleLineExcluded={(lid, ex) =>
+                      api
+                        .excludeLine(doc.page_id, lid, ex)
+                        .then(setDoc)
+                        .catch((e) => setErrorMsg(String(e)))
+                    }
+                  />
+                  <RevisionHistoryDrawer
+                    doc={doc}
+                    onUndo={() => api.undo(doc.page_id).then(setDoc).catch((e) => setErrorMsg(String(e)))}
+                    onRedo={() => api.redo(doc.page_id).then(setDoc).catch((e) => setErrorMsg(String(e)))}
+                  />
+                  <BatchManager
+                    pages={pages}
+                    activePageId={doc.page_id}
+                    onSelectPage={(pid) =>
+                      api.getPage(pid).then((d) => {
+                        setDoc(d);
+                        setSelectedLineId(d.lines[0]?.line_id ?? null);
+                        setPdfAudit(null);
+                      })
+                    }
+                    onRefresh={() => refreshPages().catch((e) => setErrorMsg(String(e)))}
+                    onExportActiveLearning={handleExportActiveLearning}
+                  />
+                </div>
               </section>
             </>
           ) : (
