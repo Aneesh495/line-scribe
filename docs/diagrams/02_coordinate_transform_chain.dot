@@ -1,0 +1,15 @@
+digraph CoordinateChain {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#1e3a8a", fontname="Helvetica"];
+
+  orig [label="Original Photo (x, y)\nOblique Phone Capture"];
+  homog [label="Step 1: Perspective\n3x3 Homography H / H^-1"];
+  rot [label="Step 2: Affine Deskew\nAngle + Center + Scale"];
+  curl [label="Step 3: Vertical Curl\ny' = y - P(x) / y = y' + P(x)"];
+  dew [label="Dewarped Canvas\nLine & Word BBoxes"];
+  audit [label="81-Point Grid Round-Trip\nMax Error <= 1.5 px", fillcolor="#eff6ff"];
+
+  orig -> homog -> rot -> curl -> dew [label="forward"];
+  dew -> curl -> rot -> homog -> orig [label="inverse", color="#047857"];
+  orig -> audit [style=dotted];
+}

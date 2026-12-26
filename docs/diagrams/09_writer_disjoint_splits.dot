@@ -1,0 +1,15 @@
+digraph DisjointDataSplits {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  train [label="Train Split\nWriters w00..w39 | Templates tmpl_train_00..09"];
+  val [label="Val Split\nWriters w40..w49 | Templates tmpl_val_00..03"];
+  test [label="Test Split\nWriters w50..w59 | Templates tmpl_test_00..05"];
+  al [label="Consented Active Learning Dataset\nIsolated Export + SplitLeakageReference Check"];
+
+  train -> val [style=invis];
+  val -> test [style=invis];
+  train -> al [style=dashed, label="LeakageDetected on overlap"];
+  val -> al [style=dashed, label="LeakageDetected on overlap"];
+  test -> al [style=dashed, label="LeakageDetected on overlap"];
+}

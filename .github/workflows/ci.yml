@@ -1,0 +1,84 @@
+name: Line Scribe CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  docs-and-diagrams:
+    name: Docs Lint and Diagrams
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Render diagrams and verify sync
+        run: python3 scripts/render_diagrams.py
+      - name: Lint documentation and links
+        run: python3 scripts/lint_docs.py
+
+  web-workbench:
+    name: Web Workbench Typecheck and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "web/package-lock.json"
+      - name: Build Web Workbench UI
+        working-directory: web
+        run: |
+          npm ci || npm install --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
+  rust-test-verify:
+    name: Build, Test, Acceptance & Negative Controls (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release workspace
+        run: cargo build --locked --workspace --release
+      - name: Run full workspace tests
+        run: cargo test --locked --workspace --release
+      - name: Run seeded demo, acceptance, verify, and 5 negative controls
+        run: |
+          ./target/release/line-scribe demo --run-id ci-demo --out-dir evidence/ci-demo --source-revision "${GITHUB_SHA}"
+          ./target/release/line-scribe verify --bundle evidence/ci-demo --out evidence/ci-demo/verification_report.json
+          ./target/release/line-scribe acceptance --out-dir evidence/ci-acceptance --source-revision "${GITHUB_SHA}"
+          ./target/release/line-scribe verify --bundle evidence/ci-acceptance --out evidence/ci-acceptance/verification_report.json
+          ./target/release/line-scribe neg-controls --bundle evidence/ci-acceptance --out evidence/ci-acceptance/negative_controls.json
+      - name: Upload acceptance artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linescribe-acceptance-${{ matrix.os }}
+          path: |
+            evidence/ci-acceptance/acceptance_summary.md
+            evidence/ci-acceptance/verification_report.json
+            evidence/ci-acceptance/negative_controls.json
+            evidence/ci-acceptance/evidence_manifest.json
+            evidence/ci-acceptance/SHA256SUMS.txt

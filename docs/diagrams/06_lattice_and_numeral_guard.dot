@@ -1,0 +1,15 @@
+digraph LatticeAndNumeralGuard {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#fef2f2", color="#991b1b", fontname="Helvetica"];
+
+  logits [label="Raw Frame Logits [T, 87] / Calibrated Temperature T"];
+  beam [label="CTC Prefix Beam Search + Shannon Entropy + CharSpans"];
+  ambig [label="Detect Ligature & Visual Ambiguity Pairs\n(0/O, 1/l/I, 5/S, rn/m, cl/d, vv/w)"];
+  gloss [label="Glossary Match?\nPreserve Exact Term -> BlockedByGlossaryProtection"];
+  guard [label="Contains Digit / Code / Capitalized Name?\nBlock Silent Rewrite -> BlockedByNumeralGuard"];
+  lex [label="Weighted Edit Distance <= 1.65\nAppliedLexiconFix (alpha-only, conf < 0.94)"];
+
+  logits -> beam -> ambig -> gloss;
+  gloss -> guard [label="no"];
+  guard -> lex [label="alpha non-name"];
+}

@@ -1,0 +1,14 @@
+digraph VitSeqArchitecture {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#faf5ff", color="#6b21a8", fontname="Helvetica"];
+
+  inp [label="Normalized Line Crop\n[1, 48, W]"];
+  s1 [label="Stem Conv1 3x3 s=(2,2)\n1->48 + Fused BN + GELU"];
+  s2 [label="Stem Conv2 3x3 s=(2,2)\n48->96 + Fused BN + GELU"];
+  patch [label="Vertical Strip Patch Conv\nKernel (12,1) -> [T, 160]"];
+  pos [label="+ 1D Sinusoidal\nPositional Encoding"];
+  tx [label="3x Pre-LN Transformer Blocks\nd=160, 4 heads, d_ff=320"];
+  head [label="Final LayerNorm +\nLinear CTC Head -> 87"];
+
+  inp -> s1 -> s2 -> patch -> pos -> tx -> head;
+}

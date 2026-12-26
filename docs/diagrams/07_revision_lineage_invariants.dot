@@ -1,0 +1,13 @@
+digraph RevisionLineage {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#0f766e", fontname="Helvetica"];
+
+  rec [label="Immutable Recognition\nrecognized_text + confidence_lineage_hash"];
+  rev [label="TranscriptRevision\nvalidate_against_line(bbox, lineage, recognized)"];
+  corr [label="Mutable Correction Layer\ncorrected_text + effective_text"];
+  stack [label="Undo / Redo Cursor\nAtomic Group Edits"];
+  reject [label="Rejects:\n1) Alternate text projection\n2) Wrong bounding box\n3) Altered confidence lineage", fillcolor="#fee2e2", color="#b91c1c"];
+
+  rec -> rev -> corr -> stack;
+  rev -> reject [style=dashed, label="invariant violation"];
+}
