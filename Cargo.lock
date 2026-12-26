@@ -602,6 +602,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "ls-decode"
+version = "0.1.0"
+dependencies = [
+ "ls-types",
+ "serde",
+]
+
+[[package]]
+name = "ls-export"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "image",
+ "ls-geom",
+ "ls-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "ls-geom"
 version = "0.1.0"
 dependencies = [
@@ -609,6 +629,17 @@ dependencies = [
  "ls-types",
  "rayon",
  "serde",
+]
+
+[[package]]
+name = "ls-infer"
+version = "0.1.0"
+dependencies = [
+ "ls-geom",
+ "ls-types",
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
