@@ -51,7 +51,7 @@ def run(base):
             with open(info.value.path(), "rb") as file:
                 assert hashlib.sha256(file.read()).hexdigest() == item["sha256"]
         page.set_viewport_size({"width": 375, "height": 800})
-        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.tagName,e.id,e.className?.baseVal||e.className]).slice(0,20)")
         assert not errors, errors
         browser.close()
     print("Native geometry, immutable/corrected transcripts, exact PDF/ALTO/document downloads and mobile verified.")
