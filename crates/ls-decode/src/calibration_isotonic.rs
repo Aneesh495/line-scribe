@@ -19,8 +19,21 @@ impl IsotonicCalibrator {
 
         // PAVA blocks: (sum_y, count, max_x)
         let mut blocks: Vec<(f64, usize, f32)> = Vec::new();
+        // Pool equal predictors before enforcing order. Each block represents
+        // one function value, so tied inputs must share their weighted mean.
+        let mut groups: Vec<(f64, usize, f32)> = Vec::new();
         for (x, y) in pairs {
-            blocks.push((y as f64, 1, x));
+            if let Some(last) = groups.last_mut() {
+                if last.2 == x {
+                    last.0 += y as f64;
+                    last.1 += 1;
+                    continue;
+                }
+            }
+            groups.push((y as f64, 1, x));
+        }
+        for group in groups {
+            blocks.push(group);
             while blocks.len() >= 2 {
                 let n = blocks.len();
                 let mean_prev = blocks[n - 2].0 / (blocks[n - 2].1 as f64);
@@ -75,4 +88,28 @@ pub fn brier_score(confidences: &[f32], outcomes: &[f32]) -> f64 {
         })
         .sum();
     sum / (n as f64)
+}
+
+#[cfg(test)]
+mod tied_confidence_tests {
+    use super::*;
+
+    #[test]
+    fn equal_confidences_are_one_weighted_observation_group() {
+        let x = [0.2, 0.5, 0.5, 0.9];
+        for y in [[0.0, 0.0, 1.0, 1.0], [0.0, 1.0, 0.0, 1.0]] {
+            let fit = IsotonicCalibrator::fit(&x, &y);
+            assert_eq!(fit.thresholds, vec![0.2, 0.5, 0.9]);
+            assert_eq!(fit.predict(0.5), 0.5);
+            assert_eq!(fit.predict(0.2), 0.0);
+            assert_eq!(fit.predict(0.9), 1.0);
+        }
+        let pooled = IsotonicCalibrator::fit(
+            &[0.1, 0.5, 0.5, 0.5, 0.9],
+            &[1.0, 0.0, 0.0, 1.0, 1.0],
+        );
+        assert_eq!(pooled.predict(0.1), 0.5);
+        assert_eq!(pooled.predict(0.5), 0.5);
+        assert_eq!(pooled.predict(0.9), 1.0);
+    }
 }
