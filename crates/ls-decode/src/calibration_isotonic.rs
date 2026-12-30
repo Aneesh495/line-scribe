@@ -76,3 +76,27 @@ pub fn brier_score(confidences: &[f32], outcomes: &[f32]) -> f64 {
         .sum();
     sum / (n as f64)
 }
+
+#[cfg(test)]
+mod tied_confidence_tests {
+    use super::*;
+
+    #[test]
+    fn equal_confidences_are_one_weighted_observation_group() {
+        let x = [0.2, 0.5, 0.5, 0.9];
+        for y in [[0.0, 0.0, 1.0, 1.0], [0.0, 1.0, 0.0, 1.0]] {
+            let fit = IsotonicCalibrator::fit(&x, &y);
+            assert_eq!(fit.thresholds, vec![0.2, 0.5, 0.9]);
+            assert_eq!(fit.predict(0.5), 0.5);
+            assert_eq!(fit.predict(0.2), 0.0);
+            assert_eq!(fit.predict(0.9), 1.0);
+        }
+        let pooled = IsotonicCalibrator::fit(
+            &[0.1, 0.5, 0.5, 0.5, 0.9],
+            &[1.0, 0.0, 0.0, 1.0, 1.0],
+        );
+        assert_eq!(pooled.predict(0.1), 0.5);
+        assert_eq!(pooled.predict(0.5), 0.5);
+        assert_eq!(pooled.predict(0.9), 1.0);
+    }
+}
