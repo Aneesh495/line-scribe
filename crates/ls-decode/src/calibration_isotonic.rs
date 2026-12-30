@@ -19,8 +19,21 @@ impl IsotonicCalibrator {
 
         // PAVA blocks: (sum_y, count, max_x)
         let mut blocks: Vec<(f64, usize, f32)> = Vec::new();
+        // Pool equal predictors before enforcing order. Each block represents
+        // one function value, so tied inputs must share their weighted mean.
+        let mut groups: Vec<(f64, usize, f32)> = Vec::new();
         for (x, y) in pairs {
-            blocks.push((y as f64, 1, x));
+            if let Some(last) = groups.last_mut() {
+                if last.2 == x {
+                    last.0 += y as f64;
+                    last.1 += 1;
+                    continue;
+                }
+            }
+            groups.push((y as f64, 1, x));
+        }
+        for group in groups {
+            blocks.push(group);
             while blocks.len() >= 2 {
                 let n = blocks.len();
                 let mean_prev = blocks[n - 2].0 / (blocks[n - 2].1 as f64);
